@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BLUE EDIT — Каталог товаров</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <span class="header-eyebrow">A STUDY IN BLUE</span>
+        <h1>THE BLUE EDIT — Каталог</h1>
+      </div>
+      <div class="header-stats" id="results-count">Показано: 10 товаров</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Панель управления каталогом">
+      <div class="control-group">
+        <label for="search-input">Поиск по названию</label>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Например: наушники, монитор, мышь..." 
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="control-group">
+        <label for="category-select">Категория</label>
+        <select id="category-select">
+          <option value="all">Все категории</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="sort-select">Сортировка по цене</label>
+        <select id="sort-select">
+          <option value="default">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="catalog-container" class="catalog-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Модальное окно детального просмотра с галереей -->
+  <dialog id="product-modal" class="modal">
+    <div class="modal-content" id="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
